@@ -120,6 +120,8 @@ function tokenExpirado(rut, rol) {
     rol,
     iat: ahora - 7200,
     exp: ahora - 3600,
+    act: ahora - 3600,
+    jti: 'test-token-expirado',
     iss: 'sistema-reservas-inacap',
     aud: 'institucion-app',
   }));

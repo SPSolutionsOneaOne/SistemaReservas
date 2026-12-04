@@ -3,7 +3,14 @@
 // ============================================================
 
 import { NextRequest, NextResponse } from 'next/server';
-import { getSessionFromRequest, Rol, SessionPayload } from '@/lib/session';
+import {
+  getSessionFromRequest,
+  refreshSession,
+  SESSION_COOKIE,
+  sessionCookieOptions,
+  Rol,
+  SessionPayload,
+} from '@/lib/session';
 
 export type AuthResult =
   | { ok: true; session: SessionPayload }
@@ -31,6 +38,19 @@ export async function authorize(request: NextRequest, roles?: Rol[]): Promise<Au
   }
 
   return { ok: true, session };
+}
+
+/**
+ * Reemite la cookie con la actividad actualizada (idle timeout de 15 min)
+ * sin extender la vigencia absoluta de 60 min.
+ */
+export async function conSesionRefrescada(
+  respuesta: NextResponse,
+  session: SessionPayload
+): Promise<NextResponse> {
+  const token = await refreshSession(session);
+  respuesta.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+  return respuesta;
 }
 
 export const ROLES_STAFF: Rol[] = ['encargado_administrativo', 'administrador'];

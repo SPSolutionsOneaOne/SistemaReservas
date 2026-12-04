@@ -230,6 +230,23 @@ module.exports = async function fase1() {
         `GET reservas sin clave -> HTTP ${r.status}\n${t.slice(0, 140)}`);
     }
 
+    // === CP-FA1-023 — Política de sesión: 60 min absolutos + idle 15 min
+    {
+      const fs = require('fs');
+      const code = fs.readFileSync('src/lib/session.ts', 'utf8');
+      const loginRes = await loginClean(uid.rut, uid.password);
+      const setCookie = (loginRes.headers.getSetCookie ? loginRes.headers.getSetCookie() : []).find((c) => c.startsWith('institucion_session=')) || '';
+      const token = setCookie.split(';')[0].replace('institucion_session=', '');
+      const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+      const ttl = payload.exp - payload.iat;
+      const absoluteOk = ttl === 3600 && typeof payload.act === 'number';
+      const idleOk = /SESSION_IDLE_SECONDS\s*=\s*15\s*\*\s*60/.test(code);
+      const noAutocomplete = !/autoComplete="username"/.test(fs.readFileSync('src/app/page.tsx', 'utf8'));
+      add('CP-FA1-023', absoluteOk && idleOk && noAutocomplete ? 'PASS' : 'FAIL',
+        `JWT emitido: ttl=${ttl}s (esperado 3600) · sello de actividad presente: ${typeof payload.act === 'number'}\n` +
+        `Idle timeout 15 min configurado: ${idleOk} · autocompletado de credenciales desactivado: ${noAutocomplete}`);
+    }
+
     // === CP-FA1-003 — Singleton institucional (inspección de código)
     {
       const fs = require('fs');
