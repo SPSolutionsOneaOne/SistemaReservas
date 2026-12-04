@@ -1,11 +1,11 @@
 {
-  "ts": "2026-12-04T17:04:40.263Z",
-  "total": 92,
+  "ts": "2026-12-04T17:35:56.529Z",
+  "total": 93,
   "resultados": [
     {
       "id": "CP-FA1-001",
       "status": "PASS",
-      "texto": "Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$3MR480CFu…\nLongitud: 97"
+      "texto": "Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$pBoFDyt83…\nLongitud: 97"
     },
     {
       "id": "CP-FA1-002",
@@ -25,12 +25,12 @@
     {
       "id": "CP-FA1-007",
       "status": "PASS",
-      "texto": "Creación por alumno -> HTTP 201\n{\"id_reserva\":\"7b12cf33-0acd-4cd1-b341-381f29d9b2b8\",\"codigo_reserva\":\"RES-0032\",\"id_sala\":\"LAB-01\",\"usuario_rut\":\"68498.927-8\",\"fecha\":\"2026-12-05\",\"bloque_horario\":3,\"cantidad_as"
+      "texto": "Creación por alumno -> HTTP 201\n{\"id_reserva\":\"cf7badbd-1b30-45b7-9347-15f05c6c6a75\",\"codigo_reserva\":\"RES-0033\",\"id_sala\":\"LAB-01\",\"usuario_rut\":\"68450.882-2\",\"fecha\":\"2026-12-05\",\"bloque_horario\":3,\"cantidad_as"
     },
     {
       "id": "CP-FA1-008",
       "status": "PASS",
-      "texto": "Dos peticiones concurrentes idénticas -> HTTP 409 y HTTP 201. Esperado 201 + 409."
+      "texto": "Dos peticiones concurrentes idénticas -> HTTP 201 y HTTP 409. Esperado 201 + 409."
     },
     {
       "id": "CP-FA1-009",
@@ -45,7 +45,7 @@
     {
       "id": "CP-FA1-011",
       "status": "PASS",
-      "texto": "Set-Cookie incluye HttpOnly, Secure y SameSite=Lax: true\ninstitucion_session=eyJhbGci…; Path=/; Expires=Fri, 04 Dec 2026 18:01:48 GMT; Max-Age=3600; Secure; HttpOnly; SameSite=lax"
+      "texto": "Set-Cookie incluye HttpOnly, Secure y SameSite=Lax: true\ninstitucion_session=eyJhbGci…; Path=/; Expires=Fri, 04 Dec 2026 18:32:37 GMT; Max-Age=3600; Secure; HttpOnly; SameSite=lax"
     },
     {
       "id": "CP-FA1-013",
@@ -55,7 +55,7 @@
     {
       "id": "CP-FA1-014",
       "status": "INFO",
-      "texto": "Tiempo inexistente=833ms vs existente=894ms. Δt=61ms\n(La búsqueda de usuario inexistente responde antes de la verificación Argon2id; diferencial visible porque la verificación hash es el costo dominante sólo con usuario real.)"
+      "texto": "Tiempo inexistente=1133ms vs existente=965ms. Δt=168ms\n(La búsqueda de usuario inexistente responde antes de la verificación Argon2id; diferencial visible porque la verificación hash es el costo dominante sólo con usuario real.)"
     },
     {
       "id": "CP-FA1-015",
@@ -75,12 +75,12 @@
     {
       "id": "CP-FA1-018",
       "status": "PASS",
-      "texto": "password_hash = texto plano 'Prueba8746#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id."
+      "texto": "password_hash = texto plano 'Prueba9746#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id."
     },
     {
       "id": "CP-FA1-019",
       "status": "PASS",
-      "texto": "Respuesta al rol alumno: {\"usuario\":{\"rut\":\"68498.927-8\",\"nombre_completo\":\"Usuario De Prueba Prueb\",\"estado_activo\":true},\"bloqueado\":false,\"mensajeBloqueo\":null}\nSin correo/carrera/hash: true · nombre visible para identificar al asistente: true"
+      "texto": "Respuesta al rol alumno: {\"usuario\":{\"rut\":\"68450.882-2\",\"nombre_completo\":\"Usuario De Prueba Prueb\",\"estado_activo\":true},\"bloqueado\":false,\"mensajeBloqueo\":null}\nSin correo/carrera/hash: true · nombre visible para identificar al asistente: true"
     },
     {
       "id": "CP-FA1-020",
@@ -130,12 +130,12 @@
     {
       "id": "CP-FA2-003",
       "status": "PASS",
-      "texto": "Motor: {\"ok\":true,\"procesadas\":3,\"bloqueados\":1,\"exentosStaff\":0}\nPenalización: {\"ausencias_acumuladas\":3,\"bloqueado_hasta\":\"2026-12-11T17:02:37.462\"}\nReserva (alumno bloqueado): HTTP 403"
+      "texto": "Motor: {\"ok\":true,\"procesadas\":3,\"bloqueados\":1,\"exentosStaff\":0}\nPenalización: {\"ausencias_acumuladas\":3,\"bloqueado_hasta\":\"2026-12-11T17:33:33.217\"}\nReserva (alumno bloqueado): HTTP 403"
     },
     {
       "id": "CP-FA2-004",
       "status": "NO_EXEC",
-      "texto": "CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 02:02 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real."
+      "texto": "CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 02:33 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real."
     },
     {
       "id": "CP-FA2-005",
@@ -250,12 +250,12 @@
     {
       "id": "CP-FA3-001",
       "status": "PASS",
-      "texto": "Encargado reserva para tercero -> HTTP 201, código=RES-0032"
+      "texto": "Encargado reserva para tercero -> HTTP 201, código=RES-0033"
     },
     {
       "id": "CP-FA3-002",
       "status": "PASS",
-      "texto": "Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-12-05, bloque 0. Código: RES-0032"
+      "texto": "Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-12-05, bloque 0. Código: RES-0033"
     },
     {
       "id": "CP-FA3-003",
@@ -335,7 +335,7 @@
     {
       "id": "CP-FA3-018",
       "status": "PASS",
-      "texto": "Cron marcó 3 ausencias; bloqueado_hasta=2026-12-11T17:04:09.973"
+      "texto": "Cron marcó 3 ausencias; bloqueado_hasta=2026-12-11T17:35:19.809"
     },
     {
       "id": "CP-FA3-019",
@@ -353,6 +353,11 @@
       "texto": "codigo_reserva se genera secuencialmente (RES-xxxx a partir del conteo); el código manual se deriva determinísticamente del código de la sala (hashCode). No son CSPRNG; el código manual es un artefacto de demostración por sala, no un token de sesión."
     },
     {
+      "id": "CP-FA3-023",
+      "status": "PASS",
+      "texto": "Reserva creada: HTTP 201 · .ics persistido y URL firmada obtenida: true · vigencia: 600 s"
+    },
+    {
       "id": "CP-FA3-022",
       "status": "PASS",
       "texto": "Reserva creada aunque no exista SMTP -> HTTP 201.\nLa excepción del Observer se captura y registra en el log; la transacción principal no se revierte."
@@ -360,7 +365,7 @@
     {
       "id": "CP-FA4-001",
       "status": "PASS",
-      "texto": "100/100 GET concurrentes a / -> 200; tiempo total=720ms.\nNo es una prueba de carga transaccional (escrituras), sólo un pico de solicitudes HTTP. Prueba de carga completa (100 usuarios reservando) requiere jmeter/k6 y un entorno de staging, no prod."
+      "texto": "100/100 GET concurrentes a / -> 200; tiempo total=685ms.\nNo es una prueba de carga transaccional (escrituras), sólo un pico de solicitudes HTTP. Prueba de carga completa (100 usuarios reservando) requiere jmeter/k6 y un entorno de staging, no prod."
     },
     {
       "id": "CP-FA4-002",
@@ -405,7 +410,7 @@
     {
       "id": "CP-FA4-010",
       "status": "PASS",
-      "texto": "300/300 GET concurrentes a asset estático -> 200; tiempo=719ms.\nEl pico se ejecutó sobre GET anónimos de bajo costo, no sobre transacciones de negocio. Prueba de pico transaccional requiere staging + k6."
+      "texto": "300/300 GET concurrentes a asset estático -> 200; tiempo=886ms.\nEl pico se ejecutó sobre GET anónimos de bajo costo, no sobre transacciones de negocio. Prueba de pico transaccional requiere staging + k6."
     },
     {
       "id": "CP-FA4-011",

@@ -1,7 +1,7 @@
 Caso: CP-FA1-007
-Fecha: 2026-12-04T17:04:40.263Z
+Fecha: 2026-12-04T17:35:56.529Z
 Resultado: PASS
 
 Detalle:
 Creación por alumno -> HTTP 201
-{"id_reserva":"7b12cf33-0acd-4cd1-b341-381f29d9b2b8","codigo_reserva":"RES-0032","id_sala":"LAB-01","usuario_rut":"68498.927-8","fecha":"2026-12-05","bloque_horario":3,"cantidad_as
+{"id_reserva":"cf7badbd-1b30-45b7-9347-15f05c6c6a75","codigo_reserva":"RES-0033","id_sala":"LAB-01","usuario_rut":"68450.882-2","fecha":"2026-12-05","bloque_horario":3,"cantidad_as
