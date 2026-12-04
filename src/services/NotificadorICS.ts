@@ -5,6 +5,7 @@
 
 import { NotificadorEmailObserver } from './NotificadorEmailObserver';
 import { GeneradorICS, EventoReservaPayload, ReservaObserver, ReservaSubject } from './GeneradorICS';
+import { guardarComprobante } from './ComprobantesStorage';
 
 export { GeneradorICS } from './GeneradorICS';
 export type { EventoReservaPayload, ReservaObserver, ReservaSubject } from './GeneradorICS';
@@ -14,7 +15,8 @@ export { NotificadorEmailObserver } from './NotificadorEmailObserver';
 export class NotificadorICSObserver implements ReservaObserver {
   async actualizar(payload: EventoReservaPayload): Promise<void> {
     const icsContent = GeneradorICS.generarContenidoICS(payload);
-    console.log(`[Observer - ICS] Generado .ics para reserva ${payload.reserva.codigo_reserva} (${icsContent.length} bytes)`);
+    const guardado = await guardarComprobante(payload.reserva.codigo_reserva, icsContent);
+    console.log(`[Observer - ICS] Generado .ics para reserva ${payload.reserva.codigo_reserva} (${icsContent.length} bytes) · persistido: ${guardado}`);
   }
 }
 
