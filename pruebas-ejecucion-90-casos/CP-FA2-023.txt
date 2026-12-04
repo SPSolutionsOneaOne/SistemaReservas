@@ -1,6 +1,6 @@
 Caso: CP-FA2-023
-Fecha: 2026-11-26T23:37:09.483Z
-Resultado: PASS
+Fecha: 2026-12-04T16:50:05.322Z
+Resultado: FAIL
 
 Detalle:
-Reserva creada en BIB-03 bloque 15 (HTTP 201); cancelar propia -> HTTP 200
+Reserva creada en BIB-03 bloque 15 (HTTP 422); cancelar propia -> HTTP 400

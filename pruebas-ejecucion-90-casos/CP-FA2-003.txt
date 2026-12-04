@@ -1,8 +1,8 @@
 Caso: CP-FA2-003
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
 Motor: {"ok":true,"procesadas":3,"bloqueados":1,"exentosStaff":0}
-Penalización: {"ausencias_acumuladas":3,"bloqueado_hasta":"2026-12-03T23:34:39.026"}
+Penalización: {"ausencias_acumuladas":3,"bloqueado_hasta":"2026-12-11T16:48:08.045"}
 Reserva (alumno bloqueado): HTTP 403

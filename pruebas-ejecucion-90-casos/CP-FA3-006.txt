@@ -1,7 +1,7 @@
 Caso: CP-FA3-006
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
 Sin sesión: HTTP 401 (esperado 401) · Alumno: HTTP 403 (esperado 403) · Encargado: HTTP 200; 4 secciones presentes: true; Cache-Control no-store: true
-Resumen: {"porDia":0,"topSalas":0,"pctAsistencia":0,"bloqueos":0,"bitacora":10}
+Resumen: {"porDia":1,"topSalas":1,"pctAsistencia":0,"bloqueos":0,"bitacora":10}

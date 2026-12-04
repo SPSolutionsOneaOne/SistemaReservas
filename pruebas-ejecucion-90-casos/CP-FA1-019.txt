@@ -1,6 +1,6 @@
 Caso: CP-FA1-019
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
-Respuesta al rol alumno: {"usuario":{"rut":"78171.519-0","estado_activo":true},"bloqueado":false,"mensajeBloqueo":null}
+Respuesta al rol alumno: {"usuario":{"rut":"84534.707-7","estado_activo":true},"bloqueado":false,"mensajeBloqueo":null}

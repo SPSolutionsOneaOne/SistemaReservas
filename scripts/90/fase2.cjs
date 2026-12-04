@@ -25,7 +25,7 @@ async function crearReservaSlotLibre(l, fecha, usuarioRut, proposito) {
         }),
       });
       const body = await resp.json().catch(() => ({}));
-      if (resp.status !== 409) return { status: resp.status, body, sala, bloque };
+        if (resp.status === 201) return { status: resp.status, body, sala, bloque };
     }
   }
   return { status: 409, body: { error: 'Sin slots libres' }, sala: '', bloque: null };

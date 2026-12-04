@@ -1,0 +1,7 @@
+Caso: CP-FA1-023
+Fecha: 2026-12-04T16:50:05.322Z
+Resultado: PASS
+
+Detalle:
+JWT emitido: ttl=3600s (esperado 3600) · sello de actividad presente: true
+Idle timeout 15 min configurado: true · autocompletado de credenciales desactivado: true
