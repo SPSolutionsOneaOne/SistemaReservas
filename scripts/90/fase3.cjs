@@ -302,6 +302,29 @@ const fechaHoy = () => new Date(Date.now() + 86400000).toLocaleDateString('en-CA
         'codigo_reserva se genera secuencialmente (RES-xxxx a partir del conteo); el código manual se deriva determinísticamente del código de la sala (hashCode). No son CSPRNG; el código manual es un artefacto de demostración por sala, no un token de sesión.');
     }
 
+    // === CP-FA3-023 — Almacenamiento no estructurado (.ics en Storage)
+    {
+      const l = await lAlu();
+      const r = await fetch(`${BASE}/api/reservas`, {
+        method: 'POST', headers: sesionHeaders(l.cookie),
+        body: JSON.stringify({
+          id_sala: 'CON-02', usuario_rut: alumno.rut, fecha: fechaHoy(), bloque_horario: 5,
+          cantidad_asistentes: 1, proposito: 'Storage E2E', asistentes: [],
+        }),
+      });
+      const body = await r.json().catch(() => ({}));
+      let firmada = null;
+      if (body.id_reserva) {
+        const api = await fetch(`${BASE}/api/reservas/ics?id_reserva=${encodeURIComponent(body.id_reserva)}&modo=url`, { headers: sesionHeaders(l.cookie) });
+        firmada = await api.json().catch(() => ({}));
+      }
+      add('CP-FA3-023', r.status === 201 && firmada?.url && firmada?.expira_en_segundos === 600 ? 'PASS' : 'FAIL',
+        `Reserva creada: HTTP ${r.status} · .ics persistido y URL firmada obtenida: ${!!firmada?.url} · vigencia: ${firmada?.expira_en_segundos || '—'} s`);
+      if (body.id_reserva) {
+        await fetch(`${BASE}/api/reservas?id_reserva=${encodeURIComponent(body.id_reserva)}`, { method: 'DELETE', headers: sesionHeaders(l.cookie) });
+      }
+    }
+
     // === CP-FA3-022 — Resiliencia de notificaciones (sin SMTP)
     {
       const l = await lAlu();
