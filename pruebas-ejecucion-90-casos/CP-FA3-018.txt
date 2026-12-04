@@ -1,6 +1,6 @@
 Caso: CP-FA3-018
-Fecha: 2026-12-04T16:59:07.174Z
+Fecha: 2026-12-04T17:04:40.263Z
 Resultado: PASS
 
 Detalle:
-Cron marcó 3 ausencias; bloqueado_hasta=2026-12-11T16:58:37.012
+Cron marcó 3 ausencias; bloqueado_hasta=2026-12-11T17:04:09.973

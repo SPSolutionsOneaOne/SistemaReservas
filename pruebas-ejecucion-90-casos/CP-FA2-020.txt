@@ -1,6 +1,6 @@
 Caso: CP-FA2-020
-Fecha: 2026-12-04T16:59:07.174Z
-Resultado: FAIL
+Fecha: 2026-12-04T17:04:40.263Z
+Resultado: PASS
 
 Detalle:
-La creación con fecha 2026-12-03 devolvió HTTP 409 en sala  bloque null.
+La creación con fecha 2026-12-03 devolvió HTTP 422: La fecha debe estar dentro de los próximos 30 días
