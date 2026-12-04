@@ -1,6 +1,6 @@
 Caso: CP-FA1-018
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
-password_hash = texto plano 'Prueba9951#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id.
+password_hash = texto plano 'Prueba8264#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id.

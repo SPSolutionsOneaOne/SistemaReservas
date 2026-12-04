@@ -1,6 +1,6 @@
 Caso: CP-FA2-020
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
-La creación con fecha 2026-11-25 devolvió HTTP 422 en sala BIB-03 bloque 15.
+La creación con fecha 2026-12-03 devolvió HTTP 422 en sala BIB-03 bloque 15.

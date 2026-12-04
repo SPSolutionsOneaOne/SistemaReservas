@@ -1,7 +1,7 @@
 Caso: CP-FA1-011
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: PASS
 
 Detalle:
 Set-Cookie incluye HttpOnly, Secure y SameSite=Lax: true
-institucion_session=eyJhbGci…; Path=/; Expires=Fri, 27 Nov 2026 07:33:28 GMT; Max-Age=28800; Secure; HttpOnly; SameSite=lax
+institucion_session=eyJhbGci…; Path=/; Expires=Fri, 04 Dec 2026 17:47:24 GMT; Max-Age=3600; Secure; HttpOnly; SameSite=lax

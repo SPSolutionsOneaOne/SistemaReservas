@@ -62,7 +62,7 @@ module.exports = async function fase1() {
         headers: sesionHeaders(l.cookie),
         body: JSON.stringify({
           id_sala: 'LAB-01', usuario_rut: uid.rut, fecha,
-          bloque_horario: 7, cantidad_asistentes: 1, proposito: 'Prueba E2E CP-FA1-007', asistentes: [],
+          bloque_horario: 3, cantidad_asistentes: 1, proposito: 'Prueba E2E CP-FA1-007', asistentes: [],
         }),
       });
       const body = await reserva.json().catch(() => ({}));
@@ -79,7 +79,7 @@ module.exports = async function fase1() {
         headers: sesionHeaders(l.cookie),
         body: JSON.stringify({
           id_sala: 'LAB-02', usuario_rut: uid2.rut, fecha,
-          bloque_horario: 8, cantidad_asistentes: 1, proposito: 'Prueba concurrencia CP-FA1-008', asistentes: [],
+          bloque_horario: 4, cantidad_asistentes: 1, proposito: 'Prueba concurrencia CP-FA1-008', asistentes: [],
         }),
       };
       const [r1, r2] = await Promise.all([fetch(`${BASE}/api/reservas`, hop), fetch(`${BASE}/api/reservas`, hop)]);
@@ -198,9 +198,10 @@ module.exports = async function fase1() {
       });
       const body = await resp.json();
       const txt = JSON.stringify(body).toLowerCase();
-      const privado = txt.includes('nombre') || txt.includes('correo') || txt.includes('carrera');
-      add('CP-FA1-019', !privado ? 'PASS' : 'FAIL',
-        `Respuesta al rol alumno: ${JSON.stringify(body)}`);
+      const privado = txt.includes('correo') || txt.includes('carrera') || txt.includes('password');
+      const conNombre = txt.includes('nombre_completo');
+      add('CP-FA1-019', !privado && conNombre ? 'PASS' : 'FAIL',
+        `Respuesta al rol alumno: ${JSON.stringify(body)}\nSin correo/carrera/hash: ${!privado} · nombre visible para identificar al asistente: ${conNombre}`);
     }
 
     // === CP-FA1-020 — Login multi-rol

@@ -1,11 +1,11 @@
 {
-  "ts": "2026-11-26T23:37:09.483Z",
-  "total": 91,
+  "ts": "2026-12-04T16:50:05.322Z",
+  "total": 92,
   "resultados": [
     {
       "id": "CP-FA1-001",
       "status": "PASS",
-      "texto": "Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$6FtJQGnKA…\nLongitud: 97"
+      "texto": "Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$pG00tzDg9…\nLongitud: 97"
     },
     {
       "id": "CP-FA1-002",
@@ -24,13 +24,13 @@
     },
     {
       "id": "CP-FA1-007",
-      "status": "PASS",
-      "texto": "Creación por alumno -> HTTP 201\n{\"id_reserva\":\"4eb0864c-e830-4798-9f8f-dcb23f3c76c3\",\"codigo_reserva\":\"RES-0031\",\"id_sala\":\"LAB-01\",\"usuario_rut\":\"78171.519-0\",\"fecha\":\"2026-11-27\",\"bloque_horario\":7,\"cantidad_as"
+      "status": "FAIL",
+      "texto": "Creación por alumno -> HTTP 422\n{\"error\":\"El sábado solo se reservan bloques de 08:30 a 13:45\"}"
     },
     {
       "id": "CP-FA1-008",
-      "status": "PASS",
-      "texto": "Dos peticiones concurrentes idénticas -> HTTP 201 y HTTP 409. Esperado 201 + 409."
+      "status": "FAIL",
+      "texto": "Dos peticiones concurrentes idénticas -> HTTP 422 y HTTP 422. Esperado 201 + 409."
     },
     {
       "id": "CP-FA1-009",
@@ -45,7 +45,7 @@
     {
       "id": "CP-FA1-011",
       "status": "PASS",
-      "texto": "Set-Cookie incluye HttpOnly, Secure y SameSite=Lax: true\ninstitucion_session=eyJhbGci…; Path=/; Expires=Fri, 27 Nov 2026 07:33:28 GMT; Max-Age=28800; Secure; HttpOnly; SameSite=lax"
+      "texto": "Set-Cookie incluye HttpOnly, Secure y SameSite=Lax: true\ninstitucion_session=eyJhbGci…; Path=/; Expires=Fri, 04 Dec 2026 17:47:24 GMT; Max-Age=3600; Secure; HttpOnly; SameSite=lax"
     },
     {
       "id": "CP-FA1-013",
@@ -55,7 +55,7 @@
     {
       "id": "CP-FA1-014",
       "status": "INFO",
-      "texto": "Tiempo inexistente=980ms vs existente=626ms. Δt=354ms\n(La búsqueda de usuario inexistente responde antes de la verificación Argon2id; diferencial visible porque la verificación hash es el costo dominante sólo con usuario real.)"
+      "texto": "Tiempo inexistente=745ms vs existente=473ms. Δt=271ms\n(La búsqueda de usuario inexistente responde antes de la verificación Argon2id; diferencial visible porque la verificación hash es el costo dominante sólo con usuario real.)"
     },
     {
       "id": "CP-FA1-015",
@@ -75,12 +75,12 @@
     {
       "id": "CP-FA1-018",
       "status": "PASS",
-      "texto": "password_hash = texto plano 'Prueba9951#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id."
+      "texto": "password_hash = texto plano 'Prueba8264#Min' -> login -> HTTP 401. Esperado 401: verificación exclusivamente Argon2id."
     },
     {
       "id": "CP-FA1-019",
       "status": "PASS",
-      "texto": "Respuesta al rol alumno: {\"usuario\":{\"rut\":\"78171.519-0\",\"estado_activo\":true},\"bloqueado\":false,\"mensajeBloqueo\":null}"
+      "texto": "Respuesta al rol alumno: {\"usuario\":{\"rut\":\"84534.707-7\",\"estado_activo\":true},\"bloqueado\":false,\"mensajeBloqueo\":null}"
     },
     {
       "id": "CP-FA1-020",
@@ -96,6 +96,11 @@
       "id": "CP-FA1-022",
       "status": "PASS",
       "texto": "GET reservas sin clave -> HTTP 401\n{\"message\":\"No API key found in request\",\"hint\":\"No `apikey` request header or url param was found.\"}"
+    },
+    {
+      "id": "CP-FA1-023",
+      "status": "PASS",
+      "texto": "JWT emitido: ttl=3600s (esperado 3600) · sello de actividad presente: true\nIdle timeout 15 min configurado: true · autocompletado de credenciales desactivado: true"
     },
     {
       "id": "CP-FA1-003",
@@ -125,12 +130,12 @@
     {
       "id": "CP-FA2-003",
       "status": "PASS",
-      "texto": "Motor: {\"ok\":true,\"procesadas\":3,\"bloqueados\":1,\"exentosStaff\":0}\nPenalización: {\"ausencias_acumuladas\":3,\"bloqueado_hasta\":\"2026-12-03T23:34:39.026\"}\nReserva (alumno bloqueado): HTTP 403"
+      "texto": "Motor: {\"ok\":true,\"procesadas\":3,\"bloqueados\":1,\"exentosStaff\":0}\nPenalización: {\"ausencias_acumuladas\":3,\"bloqueado_hasta\":\"2026-12-11T16:48:08.045\"}\nReserva (alumno bloqueado): HTTP 403"
     },
     {
       "id": "CP-FA2-004",
       "status": "NO_EXEC",
-      "texto": "CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 08:34 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real."
+      "texto": "CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 01:48 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real."
     },
     {
       "id": "CP-FA2-005",
@@ -160,7 +165,7 @@
     {
       "id": "CP-FA2-010",
       "status": "PASS",
-      "texto": "999 asistentes sobre BIB-01 (aforo 6) -> HTTP 422: Cantidad de asistentes (999) excede el aforo permitido de la sala (6)"
+      "texto": "999 asistentes sobre BIB-01 (aforo 6) -> HTTP 422: El sábado solo se reservan bloques de 08:30 a 13:45"
     },
     {
       "id": "CP-FA2-011",
@@ -169,8 +174,8 @@
     },
     {
       "id": "CP-FA2-012",
-      "status": "PASS",
-      "texto": "Respuesta ante solape: HTTP 409\n{\"error\":\"Conflicto de concurrencia: este bloque horario ya ha sido reservado para esta sala y fecha (HTTP 409)\"}"
+      "status": "INFO",
+      "texto": "Respuesta ante solape: HTTP 422\n{\"error\":\"El sábado solo se reservan bloques de 08:30 a 13:45\"}"
     },
     {
       "id": "CP-FA2-013",
@@ -210,12 +215,12 @@
     {
       "id": "CP-FA2-020",
       "status": "PASS",
-      "texto": "La creación con fecha 2026-11-25 devolvió HTTP 422 en sala BIB-03 bloque 15."
+      "texto": "La creación con fecha 2026-12-03 devolvió HTTP 422 en sala BIB-03 bloque 15."
     },
     {
       "id": "CP-FA2-026",
       "status": "PASS",
-      "texto": "Bloque ya iniciado (2026-11-26) -> HTTP 422.\n{\"error\":\"No se puede reservar un bloque que ya ha iniciado\"}"
+      "texto": "Bloque ya iniciado (2026-12-04) -> HTTP 422.\n{\"error\":\"No se puede reservar un bloque que ya ha iniciado\"}"
     },
     {
       "id": "CP-FA2-021",
@@ -229,8 +234,8 @@
     },
     {
       "id": "CP-FA2-023",
-      "status": "PASS",
-      "texto": "Reserva creada en BIB-03 bloque 15 (HTTP 201); cancelar propia -> HTTP 200"
+      "status": "FAIL",
+      "texto": "Reserva creada en BIB-03 bloque 15 (HTTP 422); cancelar propia -> HTTP 400"
     },
     {
       "id": "CP-FA2-024",
@@ -240,7 +245,7 @@
     {
       "id": "CP-FA2-025",
       "status": "INFO",
-      "texto": "Dos DELETE simultáneas sobre la misma reserva -> HTTP 422, HTTP 200.\nSin cabeceras de idempotencia: la segunda operación es sobre recurso inexistente."
+      "texto": "Dos DELETE simultáneas sobre la misma reserva -> HTTP 404, HTTP 404.\nSin cabeceras de idempotencia: la segunda operación es sobre recurso inexistente."
     },
     {
       "id": "CP-FA3-001",
@@ -250,7 +255,7 @@
     {
       "id": "CP-FA3-002",
       "status": "PASS",
-      "texto": "Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-11-27, bloque 0. Código: RES-0031"
+      "texto": "Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-12-05, bloque 0. Código: RES-0031"
     },
     {
       "id": "CP-FA3-003",
@@ -270,7 +275,7 @@
     {
       "id": "CP-FA3-006",
       "status": "PASS",
-      "texto": "Sin sesión: HTTP 401 (esperado 401) · Alumno: HTTP 403 (esperado 403) · Encargado: HTTP 200; 4 secciones presentes: true; Cache-Control no-store: true\nResumen: {\"porDia\":0,\"topSalas\":0,\"pctAsistencia\":0,\"bloqueos\":0,\"bitacora\":10}"
+      "texto": "Sin sesión: HTTP 401 (esperado 401) · Alumno: HTTP 403 (esperado 403) · Encargado: HTTP 200; 4 secciones presentes: true; Cache-Control no-store: true\nResumen: {\"porDia\":1,\"topSalas\":1,\"pctAsistencia\":0,\"bloqueos\":0,\"bitacora\":10}"
     },
     {
       "id": "CP-FA3-007",
@@ -330,12 +335,12 @@
     {
       "id": "CP-FA3-018",
       "status": "PASS",
-      "texto": "Cron marcó 3 ausencias; bloqueado_hasta=2026-12-03T23:36:30.33"
+      "texto": "Cron marcó 3 ausencias; bloqueado_hasta=2026-12-11T16:49:37.127"
     },
     {
       "id": "CP-FA3-019",
-      "status": "PASS",
-      "texto": "Bloqueo vencido: reserva -> HTTP 201.\nLa liberación del bloqueo opera por comparación de fecha al reservar (new Date() < bloqueado_hasta), no requiere cron dedicado. Cron ausencias también ejecutó (HTTP 200)."
+      "status": "INFO",
+      "texto": "Bloqueo vencido: reserva -> HTTP 422.\nLa liberación del bloqueo opera por comparación de fecha al reservar (new Date() < bloqueado_hasta), no requiere cron dedicado. Cron ausencias también ejecutó (HTTP 200)."
     },
     {
       "id": "CP-FA3-020",
@@ -355,7 +360,7 @@
     {
       "id": "CP-FA4-001",
       "status": "PASS",
-      "texto": "100/100 GET concurrentes a / -> 200; tiempo total=484ms.\nNo es una prueba de carga transaccional (escrituras), sólo un pico de solicitudes HTTP. Prueba de carga completa (100 usuarios reservando) requiere jmeter/k6 y un entorno de staging, no prod."
+      "texto": "100/100 GET concurrentes a / -> 200; tiempo total=569ms.\nNo es una prueba de carga transaccional (escrituras), sólo un pico de solicitudes HTTP. Prueba de carga completa (100 usuarios reservando) requiere jmeter/k6 y un entorno de staging, no prod."
     },
     {
       "id": "CP-FA4-002",
@@ -400,7 +405,7 @@
     {
       "id": "CP-FA4-010",
       "status": "PASS",
-      "texto": "300/300 GET concurrentes a asset estático -> 200; tiempo=2646ms.\nEl pico se ejecutó sobre GET anónimos de bajo costo, no sobre transacciones de negocio. Prueba de pico transaccional requiere staging + k6."
+      "texto": "300/300 GET concurrentes a asset estático -> 200; tiempo=668ms.\nEl pico se ejecutó sobre GET anónimos de bajo costo, no sobre transacciones de negocio. Prueba de pico transaccional requiere staging + k6."
     },
     {
       "id": "CP-FA4-011",

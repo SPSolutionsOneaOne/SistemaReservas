@@ -1,7 +1,7 @@
 Caso: CP-FA1-014
-Fecha: 2026-11-26T23:37:09.483Z
+Fecha: 2026-12-04T16:50:05.322Z
 Resultado: INFO
 
 Detalle:
-Tiempo inexistente=980ms vs existente=626ms. Δt=354ms
+Tiempo inexistente=745ms vs existente=473ms. Δt=271ms
 (La búsqueda de usuario inexistente responde antes de la verificación Argon2id; diferencial visible porque la verificación hash es el costo dominante sólo con usuario real.)

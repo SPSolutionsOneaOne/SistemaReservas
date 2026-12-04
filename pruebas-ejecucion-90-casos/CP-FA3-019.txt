@@ -1,7 +1,7 @@
 Caso: CP-FA3-019
-Fecha: 2026-11-26T23:37:09.483Z
-Resultado: PASS
+Fecha: 2026-12-04T16:50:05.322Z
+Resultado: INFO
 
 Detalle:
-Bloqueo vencido: reserva -> HTTP 201.
+Bloqueo vencido: reserva -> HTTP 422.
 La liberación del bloqueo opera por comparación de fecha al reservar (new Date() < bloqueado_hasta), no requiere cron dedicado. Cron ausencias también ejecutó (HTTP 200).
