@@ -77,7 +77,7 @@ flowchart LR
 - Se reemplazaron por una única cookie `institucion_session`.
 - El valor es un JWT estándar `base64url(header).base64url(payload).base64url(HMAC-SHA256)`, con `header = { alg: "HS256", typ: "JWT" }`.
 - El payload contiene `rut`, `rol`, `iat` y `exp`.
-- `verifySession()` valida cabecera (`alg=HS256`), firma, `iss`/`aud`, expiración, rol permitido y coherencia de fechas.
+- `verifySession()` valida cabecera (`alg=HS256`), firma, `iss`/`aud`, expiración (60 min), rol permitido, coherencia de fechas e inactividad (15 min mediante el sello `act`). El middleware reemite la cookie en cada petición válida sin extender `exp`; el logout registra el `jti` en `sesiones_revocadas` y revoca la sesión en servidor.
 - Las cookies antiguas se eliminan al iniciar y cerrar sesión, y el middleware ya no las lee.
 
 **Archivos:**
@@ -104,7 +104,7 @@ flowchart LR
 | `secure` | `true` en producción (`NODE_ENV === 'production'`) |
 | `sameSite` | `lax` |
 | `path` | `/` |
-| `maxAge` | 8 horas |
+| `maxAge` | 60 minutos (absoluto) |
 
 **Archivos:** `src/lib/session.ts`, `src/app/api/auth/login/route.ts`, `src/app/api/auth/logout/route.ts`.
 

@@ -1672,7 +1672,11 @@ export default function ReservaPage() {
                   value={loginId}
                   onChange={(e) => setLoginId(formatearIdentificadorLogin(e.target.value))}
                   placeholder="Ej: 12.345.678-5"
-                  autoComplete="username"
+                  autoComplete="off"
+                  name="rs-identifier"
+                  inputMode="text"
+                  spellCheck={false}
+                  autoCapitalize="off"
                   required
                 />
                 <p className="hint" style={{ textAlign: 'left', marginTop: 8 }}>
@@ -1689,6 +1693,10 @@ export default function ReservaPage() {
                   value={loginPass}
                   onChange={(e) => setLoginPass(e.target.value)}
                   placeholder="••••••••"
+                  autoComplete="new-password"
+                  name="rs-credential"
+                  spellCheck={false}
+                  autoCapitalize="off"
                   required
                 />
 

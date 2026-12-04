@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getSessionFromRequest, Rol } from '@/lib/session';
+import { getSessionFromRequest, refreshSession, SESSION_COOKIE, sessionCookieOptions, Rol } from '@/lib/session';
 
 /**
  * Middleware de control de acceso.
@@ -55,9 +55,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
   }
 
-  const rolesStaff: Rol[] = ['encargado_administrativo', 'administrador'];
-
-  // Gestionar salas (crear/editar/eliminar): solo administrador.
+  // Refrescar el sello de actividad en cada petición válida: mantiene viva
+  // la sesión mientras se usa (15 min de inactividad) sin extender el exp.
+  const refrescar = async () => {
+    const respuesta = NextResponse.next();
+    const token = await refreshSession(session);
+    respuesta.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+    return respuesta;
+  };
   if (
     pathname === '/api/salas' &&
     (method === 'POST' || method === 'PATCH' || method === 'DELETE') &&
@@ -68,6 +73,8 @@ export async function middleware(request: NextRequest) {
       { status: 403 }
     );
   }
+
+  const rolesStaff: Rol[] = ['encargado_administrativo', 'administrador'];
 
   // Bitácora administrativa: encargado o administrador.
   if (pathname.startsWith('/api/bitacora') && !rolesStaff.includes(session.rol)) {
@@ -81,7 +88,7 @@ export async function middleware(request: NextRequest) {
   // asistencia. La ruta API verifica además la titularidad de la reserva
   // y permite al personal administrativo operar sobre terceros.
 
-  return NextResponse.next();
+  return refrescar();
 }
 
 export const config = {

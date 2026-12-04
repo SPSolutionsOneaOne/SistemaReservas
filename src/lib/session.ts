@@ -21,10 +21,15 @@ export interface SessionPayload {
   iat: number;
   exp: number;
   jti: string;
+  /** Última actividad (epoch segundos). Se actualiza en cada petición válida. */
+  act: number;
 }
 
 export const SESSION_COOKIE = 'institucion_session';
-export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 horas
+/** Vigencia absoluta del token: 60 minutos desde el login. */
+export const SESSION_TTL_SECONDS = 60 * 60; // 60 min
+/** Inactividad: sin petición en 15 min se cierra la sesión. */
+export const SESSION_IDLE_SECONDS = 15 * 60;
 export const LEGACY_SESSION_COOKIES = [
   'inacap_session_rol',
   'inacap_session_rut',
@@ -47,7 +52,7 @@ function getSecretKey(): Uint8Array {
 export async function signSession(input: { rut: string; rol: Rol }): Promise<string> {
   const ahora = Math.floor(Date.now() / 1000);
 
-  return new SignJWT({ rut: input.rut, rol: input.rol, jti: randomUUID() })
+  return new SignJWT({ rut: input.rut, rol: input.rol, jti: randomUUID(), act: ahora })
     .setProtectedHeader({ alg: JWT_ALG, typ: 'JWT' })
     .setIssuedAt(ahora)
     .setExpirationTime(ahora + SESSION_TTL_SECONDS)
@@ -76,15 +81,21 @@ export async function verifySession(token: string | null | undefined): Promise<S
       !ROLES_VALIDOS.includes(payload.rol as Rol) ||
       typeof payload.iat !== 'number' ||
       typeof payload.exp !== 'number' ||
-      typeof payload.jti !== 'string'
+      typeof payload.jti !== 'string' ||
+      typeof payload.act !== 'number'
     ) {
       return null;
     }
 
     const ahora = Math.floor(Date.now() / 1000);
-    // jwtVerify ya rechaza exp <= ahora; estas dos comprobaciones cubren
-    // tokens con fechas incoherentes o emitidos en el futuro.
-    if (payload.exp <= payload.iat || payload.iat > ahora + 60) {
+    // jwtVerify ya rechaza exp <= ahora; estas comprobaciones cubren tokens
+    // con fechas incoherentes, emitidos en el futuro o inactivos > 15 min.
+    if (
+      payload.exp <= payload.iat ||
+      payload.iat > ahora + 60 ||
+      payload.act > ahora + 60 ||
+      ahora - payload.act > SESSION_IDLE_SECONDS
+    ) {
       return null;
     }
 
@@ -94,6 +105,7 @@ export async function verifySession(token: string | null | undefined): Promise<S
       iat: payload.iat,
       exp: payload.exp,
       jti: payload.jti,
+      act: payload.act,
     };
   } catch {
     return null;
@@ -102,6 +114,27 @@ export async function verifySession(token: string | null | undefined): Promise<S
 
 export function getSessionCookie(request: NextRequest): string | undefined {
   return request.cookies.get(SESSION_COOKIE)?.value;
+}
+
+/**
+ * Reemite el JWT con la actividad actualizada. Conserva jti, iat y exp
+ * originales: la ventana absoluta de 60 min no se extiende, sólo se
+ * refresca el sello de última actividad para el idle timeout.
+ */
+export async function refreshSession(payload: SessionPayload): Promise<string> {
+  const ahora = Math.floor(Date.now() / 1000);
+  return new SignJWT({
+    rut: payload.rut,
+    rol: payload.rol,
+    jti: payload.jti,
+    act: ahora,
+  })
+    .setProtectedHeader({ alg: JWT_ALG, typ: 'JWT' })
+    .setIssuedAt(payload.iat)
+    .setExpirationTime(payload.exp)
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
+    .sign(getSecretKey());
 }
 
 /** Registra el jti del token como revocado (logout real, FA1-015). */
