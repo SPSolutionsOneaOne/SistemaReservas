@@ -1,0 +1,6 @@
+Caso: CP-FA3-023
+Fecha: 2026-12-04T17:35:56.529Z
+Resultado: PASS
+
+Detalle:
+Reserva creada: HTTP 201 · .ics persistido y URL firmada obtenida: true · vigencia: 600 s
