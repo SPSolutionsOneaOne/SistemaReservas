@@ -1,7 +1,7 @@
 Caso: CP-FA1-001
-Fecha: 2026-12-04T16:50:05.322Z
+Fecha: 2026-12-04T16:59:07.174Z
 Resultado: PASS
 
 Detalle:
-Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$pG00tzDg9…
+Hash real del usuario de prueba: $argon2id$v=19$m=65536,t=3,p=4$J3wItAiy3…
 Longitud: 97
