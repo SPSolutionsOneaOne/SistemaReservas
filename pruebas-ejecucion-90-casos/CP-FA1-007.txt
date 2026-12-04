@@ -1,7 +1,7 @@
 Caso: CP-FA1-007
-Fecha: 2026-12-04T16:50:05.322Z
-Resultado: FAIL
+Fecha: 2026-12-04T16:59:07.174Z
+Resultado: PASS
 
 Detalle:
-Creación por alumno -> HTTP 422
-{"error":"El sábado solo se reservan bloques de 08:30 a 13:45"}
+Creación por alumno -> HTTP 201
+{"id_reserva":"93466552-7025-4814-a4b5-90ec01db0a74","codigo_reserva":"RES-0032","id_sala":"LAB-01","usuario_rut":"51091.460-0","fecha":"2026-12-05","bloque_horario":3,"cantidad_as

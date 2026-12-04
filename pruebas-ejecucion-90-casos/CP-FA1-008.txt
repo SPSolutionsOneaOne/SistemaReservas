@@ -1,6 +1,6 @@
 Caso: CP-FA1-008
-Fecha: 2026-12-04T16:50:05.322Z
-Resultado: FAIL
+Fecha: 2026-12-04T16:59:07.174Z
+Resultado: PASS
 
 Detalle:
-Dos peticiones concurrentes idénticas -> HTTP 422 y HTTP 422. Esperado 201 + 409.
+Dos peticiones concurrentes idénticas -> HTTP 201 y HTTP 409. Esperado 201 + 409.

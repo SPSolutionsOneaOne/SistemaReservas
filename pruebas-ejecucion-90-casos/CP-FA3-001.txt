@@ -1,6 +1,6 @@
 Caso: CP-FA3-001
-Fecha: 2026-12-04T16:50:05.322Z
+Fecha: 2026-12-04T16:59:07.174Z
 Resultado: PASS
 
 Detalle:
-Encargado reserva para tercero -> HTTP 201, código=RES-0031
+Encargado reserva para tercero -> HTTP 201, código=RES-0032

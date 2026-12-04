@@ -1,6 +1,6 @@
 # Comandos de ejecución — Plan de pruebas 90 casos
 
-Generado: 2026-12-04T16:50:05.322Z
+Generado: 2026-12-04T16:59:07.174Z
 
 ## Entorno
 

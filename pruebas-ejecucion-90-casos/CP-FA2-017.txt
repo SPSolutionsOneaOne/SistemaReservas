@@ -1,5 +1,5 @@
 Caso: CP-FA2-017
-Fecha: 2026-12-04T16:50:05.322Z
+Fecha: 2026-12-04T16:59:07.174Z
 Resultado: PASS
 
 Detalle:

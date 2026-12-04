@@ -1,6 +1,6 @@
 Caso: CP-FA2-004
-Fecha: 2026-12-04T16:50:05.322Z
+Fecha: 2026-12-04T16:59:07.174Z
 Resultado: NO_EXEC
 
 Detalle:
-CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 01:48 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real.
+CP-FA2-004 requiere que el check-in ocurra en los primeros 10 min del bloque. Hora actual (Chile): 01:55 p. m.. Ejecución dependiente de la hora y la confirmación QR — requiere una ventana de 10 minutos exactos y no es determinista. Sólo verificable manualmente en ventana real.

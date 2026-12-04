@@ -1,6 +1,6 @@
 Caso: CP-FA2-020
-Fecha: 2026-12-04T16:50:05.322Z
-Resultado: PASS
+Fecha: 2026-12-04T16:59:07.174Z
+Resultado: FAIL
 
 Detalle:
-La creación con fecha 2026-12-03 devolvió HTTP 422 en sala BIB-03 bloque 15.
+La creación con fecha 2026-12-03 devolvió HTTP 409 en sala  bloque null.

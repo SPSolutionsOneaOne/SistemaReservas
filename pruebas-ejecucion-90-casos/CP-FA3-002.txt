@@ -1,6 +1,6 @@
 Caso: CP-FA3-002
-Fecha: 2026-12-04T16:50:05.322Z
+Fecha: 2026-12-04T16:59:07.174Z
 Resultado: PASS
 
 Detalle:
-Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-12-05, bloque 0. Código: RES-0031
+Bitácora del encargado de prueba: Reserva asistida creada para sala SAL-01, fecha 2026-12-05, bloque 0. Código: RES-0032

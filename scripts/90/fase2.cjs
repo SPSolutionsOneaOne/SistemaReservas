@@ -360,13 +360,16 @@ module.exports = async function fase2() {
     {
       const l = await lA1();
       const ayer = new Date(Date.now() - 24 * 60 * 60 * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
-      const r = await crearReservaSlotLibre(l, ayer, alumno1.rut, 'Viaje al pasado');
-      add('CP-FA2-020', r.status === 422 ? 'PASS' : 'FAIL',
-        `La creación con fecha ${ayer} devolvió HTTP ${r.status} en sala ${r.sala} bloque ${r.bloque}.`);
-
-      if (r.body?.id_reserva) {
-        await fetch(`${BASE}/api/reservas?id_reserva=${encodeURIComponent(r.body.id_reserva)}`, { method: 'DELETE', headers: sesionHeaders(l.cookie) });
-      }
+      const resp = await fetch(`${BASE}/api/reservas`, {
+        method: 'POST', headers: sesionHeaders(l.cookie),
+        body: JSON.stringify({
+          id_sala: 'LAB-01', usuario_rut: alumno1.rut, fecha: ayer,
+          bloque_horario: 3, cantidad_asistentes: 1, proposito: 'Viaje al pasado', asistentes: [],
+        }),
+      });
+      const body = await resp.json().catch(() => ({}));
+      add('CP-FA2-020', resp.status === 422 ? 'PASS' : 'FAIL',
+        `La creación con fecha ${ayer} devolvió HTTP ${resp.status}: ${body.error || ''}`);
     }
 
     // === CP-FA2-026 — Reserva en bloque ya iniciado (hoy o pasado)
