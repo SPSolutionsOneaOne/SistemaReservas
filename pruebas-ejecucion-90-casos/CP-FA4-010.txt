@@ -1,7 +1,7 @@
 Caso: CP-FA4-010
-Fecha: 2026-12-04T16:59:07.174Z
+Fecha: 2026-12-04T17:04:40.263Z
 Resultado: PASS
 
 Detalle:
-300/300 GET concurrentes a asset estático -> 200; tiempo=702ms.
+300/300 GET concurrentes a asset estático -> 200; tiempo=719ms.
 El pico se ejecutó sobre GET anónimos de bajo costo, no sobre transacciones de negocio. Prueba de pico transaccional requiere staging + k6.
