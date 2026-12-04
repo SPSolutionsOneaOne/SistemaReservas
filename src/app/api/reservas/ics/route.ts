@@ -3,6 +3,7 @@ import { authorize, ROLES_STAFF } from '@/lib/authz';
 import { getSupabaseReservasAdmin } from '@/lib/supabaseReservasAdmin';
 import { getSupabaseInstitucionalAdmin } from '@/lib/supabaseInstitucionalAdmin';
 import { GeneradorICS } from '@/services/GeneradorICS';
+import { urlComprobante } from '@/services/ComprobantesStorage';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,9 @@ export async function GET(request: NextRequest) {
   const auth = await authorize(request);
   if (!auth.ok) return auth.response;
 
-  const idReserva = new URL(request.url).searchParams.get('id_reserva');
+  const url = new URL(request.url);
+  const idReserva = url.searchParams.get('id_reserva');
+  const modoUrl = url.searchParams.get('modo') === 'url';
   if (!idReserva) {
     return NextResponse.json({ error: 'id_reserva es requerido' }, { status: 400 });
   }
@@ -47,6 +50,17 @@ export async function GET(request: NextRequest) {
     .select('nombre_completo, correo_institucional')
     .eq('rut', reserva.usuario_rut)
     .maybeSingle();
+
+  if (modoUrl) {
+    const firmada = await urlComprobante(reserva.codigo_reserva);
+    if (!firmada) {
+      return NextResponse.json({ error: 'Comprobante no disponible en almacenamiento' }, { status: 404 });
+    }
+    return NextResponse.json(
+      { url: firmada, expira_en_segundos: 600, codigo_reserva: reserva.codigo_reserva },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+  }
 
   const ics = GeneradorICS.generarContenidoICS({
     reserva,
