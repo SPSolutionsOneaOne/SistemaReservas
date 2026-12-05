@@ -37,17 +37,40 @@ function escaparHtml(valor: string): string {
   });
 }
 
+/**
+ * URL pública del logo para los correos.
+ * Brevo no soporta imágenes incrustadas (CID), por lo que se usa una URL
+ * absoluta. Se puede sobrescribir con EMAIL_LOGO_URL.
+ */
+function urlLogoCorreo(): string {
+  const explicita = process.env.EMAIL_LOGO_URL?.trim();
+  if (explicita) return explicita;
+
+  const hostVercel =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (hostVercel) {
+    const host = hostVercel.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    return `https://${host}/logo-cabecera.png`;
+  }
+
+  return 'https://sistema-reservas-lac.vercel.app/logo-cabecera.png';
+}
+
 function construirHtml(datos: DatosConfirmacionReserva): string {
   const nombre = escaparHtml(datos.nombreUsuario);
   const sala = escaparHtml(datos.sala);
   const fecha = escaparHtml(datos.fecha);
   const hora = escaparHtml(datos.hora);
   const codigo = datos.codigoReserva ? escaparHtml(datos.codigoReserva) : '';
+  const logo = escaparHtml(urlLogoCorreo());
 
   return `<!DOCTYPE html>
 <html lang="es">
   <body style="margin:0; padding:24px; background:#f4f6f8; font-family:Arial,Helvetica,sans-serif; color:#333; line-height:1.6;">
     <div style="max-width:600px; margin:0 auto; padding:24px; background:#ffffff; border:1px solid #e0e0e0; border-radius:8px;">
+      <div style="text-align:center; margin-bottom:20px;">
+        <img src="${logo}" alt="ÁGORA — Reserva de Espacios" width="220" style="display:inline-block; width:220px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;" />
+      </div>
       <h2 style="margin-top:0; color:#2c3e50;">¡Reserva confirmada!</h2>
       <p>Hola <strong>${nombre}</strong>,</p>
       <p>Tu reserva se ha registrado correctamente con los siguientes detalles:</p>
