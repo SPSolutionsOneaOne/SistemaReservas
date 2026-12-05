@@ -11,10 +11,14 @@ create table if not exists public.notificaciones_correo (
   asunto             varchar(200) not null,
   estado             varchar(20) not null default 'pendiente'
                      check (estado in ('pendiente','enviado','fallido')),
-  proveedor          varchar(30) not null default 'resend',
+  proveedor          varchar(30) not null default 'brevo',
   error_mensaje      text,
   creado_en          timestamptz not null default now()
 );
+
+-- Alinea instalaciones existentes con el proveedor principal actual.
+alter table public.notificaciones_correo
+  alter column proveedor set default 'brevo';
 
 create index if not exists idx_notificaciones_reserva
   on public.notificaciones_correo (id_reserva);

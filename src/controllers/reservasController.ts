@@ -29,7 +29,7 @@ import {
   validarCorreoInstitucional,
   sanearProposito,
 } from '@/lib/validators';
-import { notificadorGlobal } from '@/services/NotificadorICS';
+import { despacharNotificacionEnSegundoPlano } from '@/services/NotificadorICS';
 import { ahoraSantiago, bloqueIniciado, vencidaGracia } from '@/lib/horarios';
 
 /**
@@ -337,18 +337,15 @@ export async function crearReservaConValidacion(
     });
   }
 
-  // 10. Disparar Patrón Observer para despacho asíncrono y archivo .ics (RF-PER-08)
-  try {
-    await notificadorGlobal.notificar({
-      reserva: reservaFinal,
-      sala: salaData,
-      correoTitular: usuario.correo_institucional,
-      nombreTitular: usuario.nombre_completo,
-      correosAsistentes: [],
-    });
-  } catch (err) {
-    console.warn('[Observer NotificadorICS] Despacho diferido:', err);
-  }
+  // 10. Encolar Patrón Observer en segundo plano: correo + archivo .ics (RF-PER-08).
+  // La reserva ya está confirmada; el envío no bloquea la respuesta 201.
+  despacharNotificacionEnSegundoPlano({
+    reserva: reservaFinal,
+    sala: salaData,
+    correoTitular: usuario.correo_institucional,
+    nombreTitular: usuario.nombre_completo,
+    correosAsistentes: [],
+  });
 
   return { exito: true, reserva: reservaFinal };
 }

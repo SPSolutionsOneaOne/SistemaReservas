@@ -1,6 +1,7 @@
 // ============================================================
 // Patrón Observer: gestor de notificaciones de reserva
-// Compone el generador .ics y el despacho real de correo.
+// Compone el generador .ics, el almacenamiento y el correo (Brevo).
+// El despacho se encola en segundo plano para no bloquear el 201.
 // ============================================================
 
 import { NotificadorEmailObserver } from './NotificadorEmailObserver';
@@ -38,8 +39,28 @@ export class NotificadorReservasService implements ReservaSubject {
   }
 
   async notificar(payload: EventoReservaPayload): Promise<void> {
-    await Promise.all(this.observers.map((obs) => obs.actualizar(payload)));
+    const resultados = await Promise.allSettled(
+      this.observers.map((observer) => observer.actualizar(payload))
+    );
+    for (const resultado of resultados) {
+      if (resultado.status === 'rejected') {
+        console.error('[Notificador] Observer falló:', resultado.reason);
+      }
+    }
   }
 }
 
 export const notificadorGlobal = new NotificadorReservasService();
+
+/**
+ * Encola el despacho de notificaciones sin bloquear la respuesta HTTP.
+ * En Next.js no existe BackgroundTasks de FastAPI; se usa el siguiente
+ * ciclo del event loop. Un fallo aquí nunca revierte la reserva.
+ */
+export function despacharNotificacionEnSegundoPlano(payload: EventoReservaPayload): void {
+  setImmediate(() => {
+    void notificadorGlobal.notificar(payload).catch((err) => {
+      console.error('[Notificador] Error en despacho en segundo plano:', err);
+    });
+  });
+}
