@@ -149,6 +149,58 @@ button, input, textarea {
   flex: none;
 }
 
+/* Logos institucionales (cabecera y login) */
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex: none;
+}
+
+.brand-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.login-logo-wrap {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 16px;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.login-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .brand-logo-wrap {
+    padding: 4px 8px;
+  }
+
+  .brand-logo {
+    height: 30px;
+  }
+
+  .login-logo-wrap {
+    width: 112px;
+    height: 112px;
+  }
+}
+
 .tools {
   display: flex;
   gap: 10px;

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import Image from 'next/image';
 import QRCode from 'qrcode';
 import jsQR from 'jsqr';
 import {
@@ -1556,7 +1557,16 @@ export default function ReservaPage() {
         <div className="wrap">
           <div className="bar1">
             <div className="brand cursor-pointer" onClick={() => { setView('reservar'); setStep(0); }}>
-              <i></i>Reserva de Salas
+              <span className="brand-logo-wrap">
+                <Image
+                  src="/logo-cabecera.png"
+                  alt="ÁGORA — Reserva de Espacios"
+                  width={502}
+                  height={251}
+                  className="brand-logo"
+                  priority
+                />
+              </span>
             </div>
 
             <div className="tools">
@@ -1656,6 +1666,16 @@ export default function ReservaPage() {
           <div className="min-h-[calc(100vh-140px)] flex items-center justify-center py-10 px-4">
             <div className="card shadow-lg w-full max-w-md p-8 border border-slate-200/80">
               <div className="text-center mb-6">
+                <div className="login-logo-wrap">
+                  <Image
+                    src="/logo-portada.png"
+                    alt="ÁGORA — Reserva de Espacios"
+                    width={500}
+                    height={500}
+                    className="login-logo"
+                    priority
+                  />
+                </div>
                 <h1 className="title" style={{ margin: '4px 0 6px', fontSize: 28 }}>Acceso Institucional</h1>
                 <p style={{ color: 'var(--muted)', fontSize: 14, margin: 0 }}>
                   Portal de Reservas e Infraestructura
