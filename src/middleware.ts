@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getSessionFromRequest, refreshSession, SESSION_COOKIE, sessionCookieOptions, Rol } from '@/lib/session';
+import { getSessionFromRequest, refreshSession, SESSION_COOKIE, sessionCookieOptions, peticionEsHttps, Rol } from '@/lib/session';
 
 /**
  * Middleware de control de acceso.
@@ -60,7 +60,7 @@ export async function middleware(request: NextRequest) {
   const refrescar = async () => {
     const respuesta = NextResponse.next();
     const token = await refreshSession(session);
-    respuesta.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+    respuesta.cookies.set(SESSION_COOKIE, token, sessionCookieOptions(peticionEsHttps(request)));
     return respuesta;
   };
   if (

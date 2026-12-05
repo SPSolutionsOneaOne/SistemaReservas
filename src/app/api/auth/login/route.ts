@@ -5,10 +5,12 @@ import {
   LEGACY_SESSION_COOKIES,
   SESSION_COOKIE,
   sessionCookieOptions,
+  peticionEsHttps,
   signSession,
   Rol,
 } from '@/lib/session';
 import { limpiarIntentos, obtenerClaveCliente, registrarFallo, verificarBloqueo } from '@/lib/rateLimit';
+import { formatearRut } from '@/lib/validators';
 
 const MENSAJE_CREDENCIALES = 'Credenciales inválidas o usuario no encontrado';
 
@@ -36,7 +38,13 @@ export async function POST(request: NextRequest) {
     }
 
     const cleanId = identificador.trim().toLowerCase();
-    const claveIdentificador = `login:id:${cleanId}`;
+    const esCorreo = cleanId.includes('@');
+    // Normalizar RUT: acepta '17488780-2', '17.488.780-2', con o sin puntos.
+    // Así la búsqueda y el límite por cuenta usan siempre la misma clave.
+    const rutLimpio = cleanId.replace(/[^0-9k]/g, '').toUpperCase();
+    const rutCanonico = esCorreo ? '' : formatearRut(rutLimpio);
+    const identificadorNormalizado = esCorreo ? cleanId : rutCanonico || cleanId;
+    const claveIdentificador = `login:id:${identificadorNormalizado}`;
 
     // Segundo límite por cuenta: evita fuerza bruta distribuida desde muchas IP.
     const bloqueoCuenta = await verificarBloqueo(claveIdentificador);
@@ -49,12 +57,17 @@ export async function POST(request: NextRequest) {
 
     const supabase = getSupabaseInstitucionalAdmin();
 
-    // Buscar por correo o por RUT
+    // Buscar por correo o por RUT (en cualquiera de sus formatos habituales)
     let query = supabase.from('usuarios_institucion').select('*');
-    if (cleanId.includes('@')) {
+    if (esCorreo) {
       query = query.eq('correo_institucional', cleanId);
     } else {
-      query = query.eq('rut', cleanId.toUpperCase());
+      const variantes = Array.from(new Set([
+        rutCanonico,
+        `${rutLimpio.slice(0, -1)}-${rutLimpio.slice(-1)}`,
+        rutLimpio,
+      ])).filter(Boolean);
+      query = query.in('rut', variantes);
     }
 
     const { data: usuario, error } = await query.single();
@@ -117,7 +130,7 @@ export async function POST(request: NextRequest) {
       mensaje: 'Autenticación institucional exitosa',
     });
 
-    response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
+    response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions(peticionEsHttps(request)));
 
     // Limpiar cookies antiguas no firmadas, si existían.
     for (const nombre of LEGACY_SESSION_COOKIES) {

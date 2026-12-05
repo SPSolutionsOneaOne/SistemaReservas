@@ -176,11 +176,18 @@ export async function getSessionFromRequest(request: NextRequest): Promise<Sessi
   return payload;
 }
 
+/** Determina si la petición llegó por HTTPS (directa o detrás de un proxy). */
+export function peticionEsHttps(request: NextRequest): boolean {
+  const proto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  if (proto) return proto === 'https';
+  return request.nextUrl.protocol === 'https:';
+}
+
 /** Opciones de cookie seguras para el token JWT de sesión. */
-export function sessionCookieOptions() {
+export function sessionCookieOptions(secure: boolean = process.env.NODE_ENV === 'production') {
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure,
     sameSite: 'lax' as const,
     path: '/',
     maxAge: SESSION_TTL_SECONDS,
