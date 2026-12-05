@@ -15,6 +15,17 @@ export function validarFormatoRut(rut: string): boolean {
 }
 
 /**
+ * Devuelve el RUT en formato canónico con puntos y guion (ej. '17.488.780-2').
+ * Acepta entradas con o sin puntos/guion; devuelve '' si no hay dígitos útiles.
+ */
+export function formatearRut(rut: string): string {
+  const limpio = rut.replace(/[^0-9kK]/g, '').toUpperCase();
+  if (limpio.length < 2) return '';
+  const cuerpo = limpio.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${cuerpo}-${limpio.slice(-1)}`;
+}
+
+/**
  * Valida el dígito verificador de un RUT chileno.
  * @param rut — Formato '12.345.678-5' o '12345678-5'
  */

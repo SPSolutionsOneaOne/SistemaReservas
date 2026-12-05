@@ -3,6 +3,7 @@ import {
   LEGACY_SESSION_COOKIES,
   SESSION_COOKIE,
   getSessionCookie,
+  peticionEsHttps,
   revocarSesion,
   sessionCookieOptions,
 } from '@/lib/session';
@@ -13,7 +14,7 @@ export async function POST(request: NextRequest) {
     console.warn('[logout] No se pudo revocar en BD:', err)
   );
   const response = NextResponse.json({ mensaje: 'Sesión cerrada' });
-  const opciones = sessionCookieOptions();
+  const opciones = sessionCookieOptions(peticionEsHttps(request));
 
   response.cookies.set(SESSION_COOKIE, '', { ...opciones, maxAge: 0 });
 
