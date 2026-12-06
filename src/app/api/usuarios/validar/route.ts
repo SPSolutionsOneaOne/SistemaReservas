@@ -72,12 +72,23 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 3. El titular necesita ver el nombre del asistente que está agregando
-    //    (RF-USA-06). Correo y carrera sí se reservan al personal staff.
-    const base = { rut: usuario.rut, nombre_completo: usuario.nombre_completo };
-    const enriquecido = ROLES_STAFF.includes(auth.session.rol)
-      ? { ...base, carrera_o_departamento: usuario.carrera_o_departamento, estado_activo: usuario.estado_activo }
-      : { ...base, estado_activo: usuario.estado_activo };
+    // 3. Minimización de datos (CP-FA1-019): el nombre de un tercero permite
+    //    enumerar el padrón. Solo el propio titular o el personal staff reciben
+    //    datos personales; para el resto se devuelve únicamente el RUT validado.
+    //    El wizard muestra el RUT cuando no hay nombre, sin romper el flujo.
+    const esTitular = auth.session.rut === usuario.rut;
+    const esStaff = ROLES_STAFF.includes(auth.session.rol);
+    let enriquecido: Record<string, unknown> = { rut: usuario.rut };
+    if (esTitular || esStaff) {
+      enriquecido = {
+        rut: usuario.rut,
+        nombre_completo: usuario.nombre_completo,
+        estado_activo: usuario.estado_activo,
+      };
+      if (esStaff) {
+        enriquecido.carrera_o_departamento = usuario.carrera_o_departamento;
+      }
+    }
 
     return NextResponse.json(
       { usuario: enriquecido, bloqueado, mensajeBloqueo },

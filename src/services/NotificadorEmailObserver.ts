@@ -36,9 +36,9 @@ function configuracionBrevo(): ConfiguracionBrevo | null {
 }
 
 function configuracionSmtp(): { host: string; port: number; user: string; pass: string; from: string } | null {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
   if (!host || !user || !pass) return null;
   return {
     host,
@@ -63,11 +63,13 @@ function transporter(): Transporter {
 }
 
 function clienteResend(): Resend | null {
-  const token = process.env.RESEND_API_TOKEN;
+  const token = process.env.RESEND_API_TOKEN?.trim();
   return token ? new Resend(token) : null;
 }
 
 function proveedorActivo(): Proveedor {
+  // Interruptor de seguridad para la suite de pruebas: nunca envía correo.
+  if (process.env.CORREO_DESHABILITADO === '1') return 'ninguno';
   if (configuracionBrevo()) return 'brevo';
   if (configuracionSmtp()) return 'smtp';
   if (clienteResend()) return 'resend';
