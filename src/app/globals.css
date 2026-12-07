@@ -1502,3 +1502,28 @@ textarea {
 .dash-kpi.verde strong { color: var(--ok); }
 .dash-kpi.amarillo strong { color: #F59E0B; }
 .dash-kpi.rojo strong { color: var(--err); }
+
+/* ===== Foco de teclado visible en controles del wizard y la app =====
+   Las tarjetas de tipo de espacio, día, bloque, sala y los chips usan
+   `all: unset`, que borra el `outline` que aplica la regla global
+   `:focus-visible`. Sin esta regla el foco existe pero no se ve al
+   navegar con Tab, aunque el control sí se pueda activar con Enter.
+   Se declara con mayor especificidad para ganar a `all: unset`. */
+.type:focus-visible,
+.day:focus-visible,
+.blk:focus-visible,
+.room:focus-visible,
+.pill:focus-visible,
+.steps button:focus-visible,
+.iconbtn:focus-visible,
+.role:focus-visible,
+.back:focus-visible,
+.chip button:focus-visible,
+.hint-proximo-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+  /* `transition: all` de estas tarjetas también anima el outline y hace que
+     el foco tarde en aparecer. Con el foco activo lo mostramos de inmediato. */
+  transition: none;
+}
