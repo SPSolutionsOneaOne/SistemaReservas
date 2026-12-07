@@ -77,7 +77,18 @@
   1. Abrir la app en desktop/navegador.
   2. Usando solo TAB y ENTER, recorrer login → wizard → Mis reservas → Gestión (si tienes admin).
 - **Resultado esperado:** Foco visible en cada control; sin trampas de foco; orden lógico.
-- **Estado:** `⏸`
+- **Estado:** `✅ PASS` (2026-12-07, commit `78cc226`)
+- **Resultado observado:** se recorrieron los 4 pasos del wizard solo con `Tab` y `Enter`.
+  Tipo de espacio, día, bloque, sala y chips muestran un outline sólido de 3 px.
+- **Corrección aplicada:** las tarjetas usan `all: unset`, que borraba el `outline` de
+  `:focus-visible`; se agregó una regla específica en `src/app/globals.css` con
+  `outline: 3px solid var(--accent)`, `outline-offset: 3px` y `transition: none`.
+- **Evidencia:**
+  - `evidencias/manual/CP-FA3-009-foco-tipo.png`
+  - `evidencias/manual/CP-FA3-009-foco-dia.png`
+  - `evidencias/manual/CP-FA3-009-foco-bloque.png`
+  - `evidencias/manual/CP-FA3-009-foco-sala.png`
+  - `evidencias/manual/CP-FA3-009-foco-proposito.png`
 
 ### CP-FA3-010 — Contraste de color en botones y alertas
 - **Recursos:** Inspector/Chrome DevTools → Contrast ratio >= 4.5:1 para texto y botones.
@@ -176,7 +187,7 @@
 | CP-FA2-004 | ⏸ | Must |
 | CP-FA3-003 | ⏸ | Must |
 | CP-FA3-004 | ⏸ | Must |
-| CP-FA3-009 | ⏸ | Must |
+| CP-FA3-009 | ✅ PASS | Must |
 | CP-FA3-010 | ⏸ | Must |
 | CP-FA3-011 | ⏸ | Should |
 | CP-FA3-013 | ⏸ | Must |
