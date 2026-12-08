@@ -167,15 +167,30 @@
 
 ## Bloque 3 — Pendiente de implementación
 
-### CP-FA3-006 — Dashboard de métricas administrador
-- **Estado:** `🚧` RF-USA-05 no implementado en MVP. Sólo la gestión de salas está.
-
 ### CP-FA4-006 — Cron Job anonimización (Ley 21.719)
 - **Estado:** `🚧` No implementado. Requiere criterio jurídico + scripts/90/fase4 afirmar
   NO_IMPL.
 
 ### CP-FA4-020 — Cola de sincronización offline en Service Worker
 - **Estado:** `🚧` El SW actual cubre navegación y fallback de caché, no hay Background Sync API.
+
+---
+
+## Implementado y verificado en esta iteración
+
+### CP-FA3-006 — Dashboard de métricas administrador
+- **Estado:** `✅` Implementado (RF-USA-05). Vista **Dashboard** exclusiva del rol
+  `administrador`; no aparece para `encargado_administrativo`, `docente` ni `alumno`.
+- **Cobertura:** resumen de reservas, ocupación por día/sala/bloque/tipo, tasa de
+  asistencia con semáforo, bloqueos activos, próximas reservas y bitácora con RUT
+  enmascarado.
+- **Defensa en profundidad:** `/api/dashboard` exige rol `administrador` tanto en
+  `src/middleware.ts` como en la propia ruta (`authorize`).
+- **Verificación automática:** `scripts/90v2/fase3.cjs` valida HTTP 401 anónimo,
+  HTTP 403 para alumno y encargado, y HTTP 200 con bloques completos para administrador.
+- **Verificación manual:** con sesión de administrador en localhost:3100 se abre la
+  pestaña **Dashboard**; con sesiones de alumno, docente o encargado la pestaña no
+  se muestra y el endpoint responde 403.
 
 ---
 
@@ -199,6 +214,6 @@
 | CP-FA1-015 | ❌ | Must |
 | CP-FA2-020 | ❌ | Must |
 | CP-FA3-016 | ❌ | Must |
-| CP-FA3-006 | 🚧 | Could |
+| CP-FA3-006 | ✅ | Could |
 | CP-FA4-006 | 🚧 | Must |
 | CP-FA4-020 | 🚧 | Should |
