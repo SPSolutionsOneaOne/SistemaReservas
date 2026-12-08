@@ -49,6 +49,22 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Panel de métricas: solo Administrador. El encargado administrativo
+  // conserva reserva a terceros y bitácora, pero no accede a este panel.
+  if (pathname === '/api/dashboard') {
+    const sessionCheck = await getSessionFromRequest(request);
+    if (!sessionCheck) {
+      return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
+    }
+    if (sessionCheck.rol !== 'administrador') {
+      return NextResponse.json(
+        { error: 'Acceso denegado: solo el Administrador puede ver el panel de métricas' },
+        { status: 403 }
+      );
+    }
+    return NextResponse.next();
+  }
+
   const session = await getSessionFromRequest(request);
 
   if (!session) {
